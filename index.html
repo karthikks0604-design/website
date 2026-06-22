@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Care Service</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+        }
+
+        :root {
+            --bg: #f5f5f7;
+            --text: #1d1d1f;
+            --secondary: #6e6e73;
+            --card: #ffffff;
+            --border: #d2d2d7;
+            --blue: #0071e3;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, .8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, .05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            color: var(--secondary);
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .hero-buttons {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: white;
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: white;
+        }
+
+        /* SERVICES */
+
+        section {
+            padding: 100px 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--secondary);
+            margin-bottom: 60px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--secondary);
+        }
+
+        /* DEVICES */
+
+        .devices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .device {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .04);
+        }
+
+        .device span {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        /* CTA */
+
+        .cta {
+            background: white;
+        }
+
+        .cta-box {
+            text-align: center;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .cta-box h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-box p {
+            color: var(--secondary);
+            margin-bottom: 30px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #fff;
+            border-top: 1px solid rgba(0, 0, 0, .08);
+            text-align: center;
+            padding: 30px;
+            color: var(--secondary);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px) {
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title,
+            .cta-box h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo"> Apple Care Service</div>
+
+            <div class="nav-links">
+                <a href="#">Services</a>
+                <a href="#">Devices</a>
+                <a href="#">Support</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <h1>Expert Care for Every Apple Device.</h1>
+
+            <p>
+                Fast diagnostics, genuine parts, certified technicians,
+                and trusted support for iPhone, iPad, MacBook, Apple Watch,
+                and more.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Book a Service</a>
+                <a href="#" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="container">
+
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">
+                Professional repairs and support tailored for Apple products.
+            </p>
+
+            <div class="services">
+
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h3>iPhone Repair</h3>
+                    <p>Screen replacement, battery service, camera repairs, and diagnostics.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <h3>MacBook Service</h3>
+                    <p>Performance optimization, hardware repair, and component replacement.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⌚</div>
+                    <h3>Apple Watch Care</h3>
+                    <p>Battery replacement, diagnostics, and wearable support.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="container">
+
+            <h2 class="section-title">Supported Devices</h2>
+            <p class="section-subtitle">
+                Comprehensive service coverage across the Apple ecosystem.
+            </p>
+
+            <div class="devices">
+
+                <div class="device">
+                    <span>📱</span>
+                    <h3>iPhone</h3>
+                </div>
+
+                <div class="device">
+                    <span>💻</span>
+                    <h3>MacBook</h3>
+                </div>
+
+                <div class="device">
+                    <span>⌚</span>
+                    <h3>Apple Watch</h3>
+                </div>
+
+                <div class="device">
+                    <span>📟</span>
+                    <h3>iPad</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cta">
+
+        <div class="container">
+
+            <div class="cta-box">
+
+                <h2>Need Help With Your Device?</h2>
+
+                <p>
+                    Schedule a repair, get expert support, or visit our service center
+                    for a quick diagnosis.
+                </p>
+
+                <a href="#" class="btn btn-primary">
+                    Schedule Appointment
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Apple Care Service. All rights reserved.
+    </footer>
+
+</body>
+
+</html>
